@@ -11,15 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Check server certificate with system trust store
+        shell: bash
+        run: curl --head --connect-timeout 10 --max-time 25 --show-error --silent --fail 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
       - name: Inspect bounded archive prefix
         shell: bash
         run: |
           python3 - <<'PY'
-          import io, json, tarfile, urllib.request
+          import io, json, ssl, tarfile, urllib.request
           url = 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
           cap = 4 * 1024 * 1024
           request = urllib.request.Request(url, headers={'Range': f'bytes=0-{cap-1}'})
-          with urllib.request.urlopen(request, timeout=30) as response:
+          with urllib.request.urlopen(request, timeout=30, context=ssl.create_default_context(cafile='/etc/ssl/certs/ca-certificates.crt')) as response:
               print('HTTP:', response.status)
               for key in ('Content-Length', 'Content-Range', 'Accept-Ranges', 'Content-Type'):
                   print(key + ':', response.headers.get(key, '(not supplied)'))
