@@ -11,6 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Inspect public server certificate chain (no data download)
+        shell: bash
+        run: |
+          timeout 20 openssl s_client -connect baza-orzeczenia.nsa.gov.pl:443 -servername baza-orzeczenia.nsa.gov.pl -showcerts </dev/null >"$RUNNER_TEMP/cbosa-chain.txt" 2>&1 || true
+          grep -E 'Verify return code|verify error|^depth=' "$RUNNER_TEMP/cbosa-chain.txt" || true
+          awk '/-----BEGIN CERTIFICATE-----/{n++; if(n==1) p=1} p{print} /-----END CERTIFICATE-----/{if(p) exit}' "$RUNNER_TEMP/cbosa-chain.txt" >"$RUNNER_TEMP/cbosa-leaf.pem"
+          grep -c -- '-----BEGIN CERTIFICATE-----' "$RUNNER_TEMP/cbosa-chain.txt" || true
+          if test -s "$RUNNER_TEMP/cbosa-leaf.pem"; then openssl x509 -in "$RUNNER_TEMP/cbosa-leaf.pem" -noout -subject -issuer -ext authorityInfoAccess; fi
       - name: Check server certificate with system trust store
         shell: bash
         run: curl --head --connect-timeout 10 --max-time 25 --show-error --silent --fail 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
