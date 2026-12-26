@@ -19,18 +19,28 @@ jobs:
           awk '/-----BEGIN CERTIFICATE-----/{n++; if(n==1) p=1} p{print} /-----END CERTIFICATE-----/{if(p) exit}' "$RUNNER_TEMP/cbosa-chain.txt" >"$RUNNER_TEMP/cbosa-leaf.pem"
           grep -c -- '-----BEGIN CERTIFICATE-----' "$RUNNER_TEMP/cbosa-chain.txt" || true
           if test -s "$RUNNER_TEMP/cbosa-leaf.pem"; then openssl x509 -in "$RUNNER_TEMP/cbosa-leaf.pem" -noout -subject -issuer -ext authorityInfoAccess; fi
-      - name: Check server certificate with system trust store
+      - name: Complete missing intermediate and verify host using existing trust anchors
         shell: bash
-        run: curl --head --connect-timeout 10 --max-time 25 --show-error --silent --fail 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
+        run: |
+          set -euo pipefail
+          # Published issuer certificate and SHA-256 from Certum's official certificate repository.
+          curl --fail --silent --show-error --max-time 20 --max-filesize 32768 'https://repository.certum.pl/certumovtlsg2r39ca.cer' -o "$RUNNER_TEMP/cbosa-intermediate.der"
+          echo "f54ce21ea0f79548f1201a619049ca15f065e49a69f26fb9cf1282c7eecf9c4c  $RUNNER_TEMP/cbosa-intermediate.der" | sha256sum --check
+          openssl x509 -inform DER -in "$RUNNER_TEMP/cbosa-intermediate.der" -out "$RUNNER_TEMP/cbosa-intermediate.pem"
+          openssl verify -CAfile /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/cbosa-intermediate.pem"
+          openssl verify -purpose sslserver -verify_hostname baza-orzeczenia.nsa.gov.pl -CAfile /etc/ssl/certs/ca-certificates.crt -untrusted "$RUNNER_TEMP/cbosa-intermediate.pem" "$RUNNER_TEMP/cbosa-leaf.pem"
+          # Local job-scoped bundle only; intermediate was verified against pre-existing roots.
+          cat /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/cbosa-intermediate.pem" >"$RUNNER_TEMP/cbosa-chain-ca.pem"
+          curl --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --head --connect-timeout 10 --max-time 25 --show-error --silent --fail 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
       - name: Inspect bounded archive prefix
         shell: bash
         run: |
           python3 - <<'PY'
-          import io, json, ssl, tarfile, urllib.request
+          import io, json, os, ssl, tarfile, urllib.request
           url = 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
           cap = 4 * 1024 * 1024
           request = urllib.request.Request(url, headers={'Range': f'bytes=0-{cap-1}'})
-          with urllib.request.urlopen(request, timeout=30, context=ssl.create_default_context(cafile='/etc/ssl/certs/ca-certificates.crt')) as response:
+          with urllib.request.urlopen(request, timeout=30, context=ssl.create_default_context(cafile=os.path.join(os.environ['RUNNER_TEMP'],'cbosa-chain-ca.pem'))) as response:
               print('HTTP:', response.status)
               for key in ('Content-Length', 'Content-Range', 'Accept-Ranges', 'Content-Type'):
                   print(key + ':', response.headers.get(key, '(not supplied)'))
