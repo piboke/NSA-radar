@@ -62,3 +62,5 @@ jobs:
           name: cbosa-aggregate
           path: ${{ runner.temp }}/aggregate.json
           retention-days: 1
+
+# Prefix validation passed 26 Dec 2026; explicitly launch a single full stream run.
