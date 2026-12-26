@@ -72,6 +72,11 @@ jobs:
                           else:
                               record, _ = json.JSONDecoder().raw_decode(txt)
                               print('JSON first object shape:', json.dumps(shape(record), ensure_ascii=False))
+                              safe={'id','sprawa','sygnatura','numer','sad','data_wplywu','data_orzeczenia','rodzaj_orzeczenia','symbole','przedmioty','rodzaj_organu','sygn_powiazane','tresc_wyniku','konczace','hasla','opublikowane'}
+                              if isinstance(record,dict):
+                                  fields={k:str(v)[:240] for k,v in record.items() if k in safe and isinstance(v,str)}
+                                  fields.update({k:str(v)[:240] for k,v in record.get('metadata',{}).items() if k in safe and isinstance(v,str)})
+                                  print('Public source metadata:', json.dumps(fields,ensure_ascii=False))
                               if isinstance(record,dict):
                                   for key, value in record.items():
                                       if isinstance(value,list) and value:
