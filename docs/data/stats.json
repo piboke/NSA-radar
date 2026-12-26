@@ -1,0 +1,1715 @@
+{
+  "meta": {
+    "year": 2025,
+    "source": "https://www.nsa.gov.pl/media/xkobpnm3/informacja-o-dzialalnosci-sa-w-2025-r.pdf",
+    "sourceName": "Informacja o działalności sądów administracyjnych w 2025 r., NSA",
+    "retrieved": "2026-12-26",
+    "notes": "Dane tabelaryczne przetworzone z raportu, strony drukowane 192, 198–201; liczby i sumy zweryfikowane. Nie są to dane z importu pełnego CBOSA."
+  },
+  "overview": {
+    "wsaIncoming": 73832,
+    "wsaHandled": 69289,
+    "wsaComplaints": 73233,
+    "wsaInactivityIncoming": 13793,
+    "wsaInactivityHandled": 12127,
+    "wsaInactivityUpheld": 4378,
+    "wsaInactivityShare": 36.14,
+    "wsaMonths": 4.35,
+    "nsaIncoming": 24429,
+    "nsaHandled": 27693,
+    "nsaMonthsApprox": 17,
+    "actsHandled": 56675,
+    "taxHandled": 12121,
+    "taxUpheld": 3421
+  },
+  "history": [
+    {
+      "year": 2022,
+      "actsUpheldPct": 30.95,
+      "taxUpheldPct": 29.9,
+      "inactivityHandled": 14310,
+      "nsaHandled": 21532
+    },
+    {
+      "year": 2023,
+      "actsUpheldPct": 30.61,
+      "taxUpheldPct": 34.29,
+      "inactivityHandled": 8328,
+      "nsaHandled": 25653
+    },
+    {
+      "year": 2024,
+      "actsUpheldPct": 26.03,
+      "taxUpheldPct": 28.34,
+      "inactivityHandled": 9152,
+      "nsaHandled": 26693
+    },
+    {
+      "year": 2025,
+      "actsUpheldPct": 24.4,
+      "taxUpheldPct": 28.22,
+      "inactivityHandled": 12127,
+      "nsaHandled": 27693
+    }
+  ],
+  "courts": [
+    {
+      "city": "Białystok",
+      "acts": 2511,
+      "inactivity": 156,
+      "total": 2667
+    },
+    {
+      "city": "Bydgoszcz",
+      "acts": 1735,
+      "inactivity": 220,
+      "total": 1955
+    },
+    {
+      "city": "Gdańsk",
+      "acts": 2820,
+      "inactivity": 695,
+      "total": 3515
+    },
+    {
+      "city": "Gliwice",
+      "acts": 4390,
+      "inactivity": 854,
+      "total": 5244
+    },
+    {
+      "city": "Gorzów Wielkopolski",
+      "acts": 1195,
+      "inactivity": 249,
+      "total": 1444
+    },
+    {
+      "city": "Kielce",
+      "acts": 1201,
+      "inactivity": 130,
+      "total": 1331
+    },
+    {
+      "city": "Kraków",
+      "acts": 4244,
+      "inactivity": 454,
+      "total": 4698
+    },
+    {
+      "city": "Lublin",
+      "acts": 2172,
+      "inactivity": 275,
+      "total": 2447
+    },
+    {
+      "city": "Łódź",
+      "acts": 2696,
+      "inactivity": 347,
+      "total": 3043
+    },
+    {
+      "city": "Olsztyn",
+      "acts": 1390,
+      "inactivity": 191,
+      "total": 1581
+    },
+    {
+      "city": "Opole",
+      "acts": 1016,
+      "inactivity": 140,
+      "total": 1156
+    },
+    {
+      "city": "Poznań",
+      "acts": 3681,
+      "inactivity": 631,
+      "total": 4312
+    },
+    {
+      "city": "Rzeszów",
+      "acts": 2292,
+      "inactivity": 267,
+      "total": 2559
+    },
+    {
+      "city": "Szczecin",
+      "acts": 1915,
+      "inactivity": 443,
+      "total": 2358
+    },
+    {
+      "city": "Warszawa",
+      "acts": 23149,
+      "inactivity": 5672,
+      "total": 28821
+    },
+    {
+      "city": "Wrocław",
+      "acts": 3033,
+      "inactivity": 3069,
+      "total": 6102
+    }
+  ],
+  "organs": [
+    {
+      "idx": 2,
+      "name": "Centralna Komisja do spraw Stopni i Tytułów Naukowych",
+      "group": "Organy centralne",
+      "incoming": 1,
+      "judgments": 1,
+      "upheld": 1,
+      "sourcePage": 198,
+      "id": "central-2"
+    },
+    {
+      "idx": 3,
+      "name": "Dyrektor Agencji Ruchu Lotniczego",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-3"
+    },
+    {
+      "idx": 4,
+      "name": "Dyrektor Generalny Służby Więziennej",
+      "group": "Organy centralne",
+      "incoming": 101,
+      "judgments": 85,
+      "upheld": 62,
+      "sourcePage": 198,
+      "id": "central-4"
+    },
+    {
+      "idx": 5,
+      "name": "Dyrektor Krajowej Informacji Skarbowej",
+      "group": "Organy centralne",
+      "incoming": 1457,
+      "judgments": 1269,
+      "upheld": 733,
+      "sourcePage": 198,
+      "id": "central-5"
+    },
+    {
+      "idx": 6,
+      "name": "Generalny Dyrektor Dróg Krajowych i Autostrad",
+      "group": "Organy centralne",
+      "incoming": 168,
+      "judgments": 115,
+      "upheld": 45,
+      "sourcePage": 198,
+      "id": "central-6"
+    },
+    {
+      "idx": 7,
+      "name": "Generalny Inspektor Ochrony Danych Osobowych",
+      "group": "Organy centralne",
+      "incoming": 334,
+      "judgments": 205,
+      "upheld": 39,
+      "sourcePage": 198,
+      "id": "central-7"
+    },
+    {
+      "idx": 8,
+      "name": "Generalny Konserwator Zabytków",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-8"
+    },
+    {
+      "idx": 9,
+      "name": "Główny Geodeta Kraju",
+      "group": "Organy centralne",
+      "incoming": 30,
+      "judgments": 16,
+      "upheld": 6,
+      "sourcePage": 198,
+      "id": "central-9"
+    },
+    {
+      "idx": 10,
+      "name": "Główny Inspektor Farmaceutyczny",
+      "group": "Organy centralne",
+      "incoming": 348,
+      "judgments": 286,
+      "upheld": 52,
+      "sourcePage": 198,
+      "id": "central-10"
+    },
+    {
+      "idx": 11,
+      "name": "Główny Inspektor Inspekcji Handlowej",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-11"
+    },
+    {
+      "idx": 12,
+      "name": "Główny Inspektor Jakości Handlowej Artykułów Rolno-Spożywczych",
+      "group": "Organy centralne",
+      "incoming": 64,
+      "judgments": 73,
+      "upheld": 19,
+      "sourcePage": 198,
+      "id": "central-12"
+    },
+    {
+      "idx": 13,
+      "name": "Główny Inspektor Nadzoru Budowlanego",
+      "group": "Organy centralne",
+      "incoming": 701,
+      "judgments": 434,
+      "upheld": 56,
+      "sourcePage": 198,
+      "id": "central-13"
+    },
+    {
+      "idx": 14,
+      "name": "Główny Inspektor Ochrony Roślin i Nasiennictwa",
+      "group": "Organy centralne",
+      "incoming": 16,
+      "judgments": 13,
+      "upheld": 2,
+      "sourcePage": 198,
+      "id": "central-14"
+    },
+    {
+      "idx": 15,
+      "name": "Główny Inspektor Ochrony Środowiska",
+      "group": "Organy centralne",
+      "incoming": 486,
+      "judgments": 378,
+      "upheld": 86,
+      "sourcePage": 198,
+      "id": "central-15"
+    },
+    {
+      "idx": 16,
+      "name": "Główny Inspektor Pracy",
+      "group": "Organy centralne",
+      "incoming": 8,
+      "judgments": 1,
+      "upheld": 1,
+      "sourcePage": 198,
+      "id": "central-16"
+    },
+    {
+      "idx": 17,
+      "name": "Główny Inspektor Sanitarny",
+      "group": "Organy centralne",
+      "incoming": 100,
+      "judgments": 85,
+      "upheld": 15,
+      "sourcePage": 198,
+      "id": "central-17"
+    },
+    {
+      "idx": 18,
+      "name": "Główny Inspektor Transportu Drogowego",
+      "group": "Organy centralne",
+      "incoming": 2442,
+      "judgments": 1784,
+      "upheld": 327,
+      "sourcePage": 198,
+      "id": "central-18"
+    },
+    {
+      "idx": 19,
+      "name": "Główny Lekarz Weterynarii",
+      "group": "Organy centralne",
+      "incoming": 13,
+      "judgments": 8,
+      "upheld": 2,
+      "sourcePage": 198,
+      "id": "central-19"
+    },
+    {
+      "idx": 20,
+      "name": "Kierownik Urzędu do Spraw Kombatantów i Osób Represjonowanych",
+      "group": "Organy centralne",
+      "incoming": 11,
+      "judgments": 9,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-20"
+    },
+    {
+      "idx": 21,
+      "name": "Komendant Główny Państwowej Straży Pożarnej",
+      "group": "Organy centralne",
+      "incoming": 11,
+      "judgments": 7,
+      "upheld": 2,
+      "sourcePage": 198,
+      "id": "central-21"
+    },
+    {
+      "idx": 22,
+      "name": "Komendant Główny Policji",
+      "group": "Organy centralne",
+      "incoming": 543,
+      "judgments": 347,
+      "upheld": 70,
+      "sourcePage": 198,
+      "id": "central-22"
+    },
+    {
+      "idx": 23,
+      "name": "Komendant Główny Straży Granicznej",
+      "group": "Organy centralne",
+      "incoming": 243,
+      "judgments": 277,
+      "upheld": 49,
+      "sourcePage": 198,
+      "id": "central-23"
+    },
+    {
+      "idx": 24,
+      "name": "Komisja Nadzoru Finansowego",
+      "group": "Organy centralne",
+      "incoming": 82,
+      "judgments": 42,
+      "upheld": 3,
+      "sourcePage": 198,
+      "id": "central-24"
+    },
+    {
+      "idx": 25,
+      "name": "Komitet Integracji Europejskiej",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-25"
+    },
+    {
+      "idx": 26,
+      "name": "Komisja Egzaminacyjna II stopnia przy Ministrze Sprawiedliwości",
+      "group": "Organy centralne",
+      "incoming": 43,
+      "judgments": 37,
+      "upheld": 6,
+      "sourcePage": 198,
+      "id": "central-26"
+    },
+    {
+      "idx": 27,
+      "name": "Krajowa Komisja Uwłaszczeniowa",
+      "group": "Organy centralne",
+      "incoming": 111,
+      "judgments": 152,
+      "upheld": 14,
+      "sourcePage": 198,
+      "id": "central-27"
+    },
+    {
+      "idx": 28,
+      "name": "Krajowa Rada Doradców Podatkowych",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-28"
+    },
+    {
+      "idx": 29,
+      "name": "Krajowa Rada Notarialna",
+      "group": "Organy centralne",
+      "incoming": 6,
+      "judgments": 8,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-29"
+    },
+    {
+      "idx": 30,
+      "name": "Krajowa Rada Radców Prawnych",
+      "group": "Organy centralne",
+      "incoming": 7,
+      "judgments": 4,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-30"
+    },
+    {
+      "idx": 31,
+      "name": "Krajowa Rada Radiofonii i Telewizji",
+      "group": "Organy centralne",
+      "incoming": 78,
+      "judgments": 67,
+      "upheld": 17,
+      "sourcePage": 198,
+      "id": "central-31"
+    },
+    {
+      "idx": 32,
+      "name": "Krajowa Rada Sądownictwa",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 1,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-32"
+    },
+    {
+      "idx": 33,
+      "name": "Minister Administracji i Cyfryzacji",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-33"
+    },
+    {
+      "idx": 34,
+      "name": "Minister Cyfryzacji",
+      "group": "Organy centralne",
+      "incoming": 31,
+      "judgments": 44,
+      "upheld": 29,
+      "sourcePage": 198,
+      "id": "central-34"
+    },
+    {
+      "idx": 35,
+      "name": "Minister Edukacji Narodowej",
+      "group": "Organy centralne",
+      "incoming": 24,
+      "judgments": 4,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-35"
+    },
+    {
+      "idx": 36,
+      "name": "Minister Energii",
+      "group": "Organy centralne",
+      "incoming": 16,
+      "judgments": 6,
+      "upheld": 2,
+      "sourcePage": 198,
+      "id": "central-36"
+    },
+    {
+      "idx": 37,
+      "name": "Minister Finansów",
+      "group": "Organy centralne",
+      "incoming": 299,
+      "judgments": 287,
+      "upheld": 148,
+      "sourcePage": 198,
+      "id": "central-37"
+    },
+    {
+      "idx": 38,
+      "name": "Minister Gospodarki",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-38"
+    },
+    {
+      "idx": 39,
+      "name": "Minister Gospodarki Morskiej i Żeglugi Śródlądowej",
+      "group": "Organy centralne",
+      "incoming": 216,
+      "judgments": 187,
+      "upheld": 36,
+      "sourcePage": 198,
+      "id": "central-39"
+    },
+    {
+      "idx": 40,
+      "name": "Minister Infrastruktury i Rozwoju",
+      "group": "Organy centralne",
+      "incoming": 160,
+      "judgments": 234,
+      "upheld": 24,
+      "sourcePage": 198,
+      "id": "central-40"
+    },
+    {
+      "idx": 41,
+      "name": "Minister Infrastruktury i Budownictwa",
+      "group": "Organy centralne",
+      "incoming": 88,
+      "judgments": 74,
+      "upheld": 48,
+      "sourcePage": 198,
+      "id": "central-41"
+    },
+    {
+      "idx": 42,
+      "name": "Minister Kultury i Dziedzictwa Narodowego",
+      "group": "Organy centralne",
+      "incoming": 247,
+      "judgments": 183,
+      "upheld": 58,
+      "sourcePage": 198,
+      "id": "central-42"
+    },
+    {
+      "idx": 43,
+      "name": "Minister Nauki i Szkolnictwa Wyższego",
+      "group": "Organy centralne",
+      "incoming": 54,
+      "judgments": 36,
+      "upheld": 10,
+      "sourcePage": 198,
+      "id": "central-43"
+    },
+    {
+      "idx": 44,
+      "name": "Minister Obrony Narodowej",
+      "group": "Organy centralne",
+      "incoming": 100,
+      "judgments": 69,
+      "upheld": 21,
+      "sourcePage": 198,
+      "id": "central-44"
+    },
+    {
+      "idx": 45,
+      "name": "Minister Rodziny Pracy i Polityki Społecznej",
+      "group": "Organy centralne",
+      "incoming": 489,
+      "judgments": 442,
+      "upheld": 113,
+      "sourcePage": 198,
+      "id": "central-45"
+    },
+    {
+      "idx": 46,
+      "name": "Minister Rolnictwa i Rozwoju Wsi",
+      "group": "Organy centralne",
+      "incoming": 285,
+      "judgments": 300,
+      "upheld": 44,
+      "sourcePage": 198,
+      "id": "central-46"
+    },
+    {
+      "idx": 47,
+      "name": "Minister Rozwoju",
+      "group": "Organy centralne",
+      "incoming": 274,
+      "judgments": 290,
+      "upheld": 61,
+      "sourcePage": 198,
+      "id": "central-47"
+    },
+    {
+      "idx": 48,
+      "name": "Minister Skarbu Państwa",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 198,
+      "id": "central-48"
+    },
+    {
+      "idx": 49,
+      "name": "Minister Sportu i Turystyki",
+      "group": "Organy centralne",
+      "incoming": 15,
+      "judgments": 11,
+      "upheld": 4,
+      "sourcePage": 199,
+      "id": "central-49"
+    },
+    {
+      "idx": 50,
+      "name": "Minister Spraw Wewnętrznych",
+      "group": "Organy centralne",
+      "incoming": 5,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-50"
+    },
+    {
+      "idx": 51,
+      "name": "Minister Spraw Wewnętrznych i Administracji",
+      "group": "Organy centralne",
+      "incoming": 410,
+      "judgments": 289,
+      "upheld": 79,
+      "sourcePage": 199,
+      "id": "central-51"
+    },
+    {
+      "idx": 52,
+      "name": "Minister Spraw Zagranicznych",
+      "group": "Organy centralne",
+      "incoming": 7,
+      "judgments": 1,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-52"
+    },
+    {
+      "idx": 53,
+      "name": "Minister Sprawiedliwości",
+      "group": "Organy centralne",
+      "incoming": 79,
+      "judgments": 46,
+      "upheld": 9,
+      "sourcePage": 199,
+      "id": "central-53"
+    },
+    {
+      "idx": 54,
+      "name": "Minister Środowiska",
+      "group": "Organy centralne",
+      "incoming": 169,
+      "judgments": 128,
+      "upheld": 36,
+      "sourcePage": 199,
+      "id": "central-54"
+    },
+    {
+      "idx": 55,
+      "name": "Minister Zdrowia",
+      "group": "Organy centralne",
+      "incoming": 278,
+      "judgments": 155,
+      "upheld": 46,
+      "sourcePage": 199,
+      "id": "central-55"
+    },
+    {
+      "idx": 56,
+      "name": "Naczelna Rada Adwokacka",
+      "group": "Organy centralne",
+      "incoming": 16,
+      "judgments": 3,
+      "upheld": 1,
+      "sourcePage": 199,
+      "id": "central-56"
+    },
+    {
+      "idx": 57,
+      "name": "Naczelna Rada Lekarska",
+      "group": "Organy centralne",
+      "incoming": 57,
+      "judgments": 45,
+      "upheld": 35,
+      "sourcePage": 199,
+      "id": "central-57"
+    },
+    {
+      "idx": 58,
+      "name": "Naczelny Dyrektor Archiwów Państwowych",
+      "group": "Organy centralne",
+      "incoming": 2,
+      "judgments": 2,
+      "upheld": 1,
+      "sourcePage": 199,
+      "id": "central-58"
+    },
+    {
+      "idx": 59,
+      "name": "Państwowa Komisja Wyborcza",
+      "group": "Organy centralne",
+      "incoming": 2,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-59"
+    },
+    {
+      "idx": 60,
+      "name": "Prezes Agencji Nieruchomości Rolnych",
+      "group": "Organy centralne",
+      "incoming": 66,
+      "judgments": 32,
+      "upheld": 5,
+      "sourcePage": 199,
+      "id": "central-60"
+    },
+    {
+      "idx": 61,
+      "name": "Prezes Agencji Restrukturyzacji i Modernizacji Rolnictwa",
+      "group": "Organy centralne",
+      "incoming": 997,
+      "judgments": 573,
+      "upheld": 115,
+      "sourcePage": 199,
+      "id": "central-61"
+    },
+    {
+      "idx": 62,
+      "name": "Prezes Agencji Rezerw Materiałowych",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-62"
+    },
+    {
+      "idx": 63,
+      "name": "Prezes Agencji Rynku Rolnego",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-63"
+    },
+    {
+      "idx": 64,
+      "name": "Prezes Głównego Urzędu Miar",
+      "group": "Organy centralne",
+      "incoming": 2,
+      "judgments": 4,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-64"
+    },
+    {
+      "idx": 65,
+      "name": "Prezes Głównego Urzędu Statystycznego",
+      "group": "Organy centralne",
+      "incoming": 2,
+      "judgments": 1,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-65"
+    },
+    {
+      "idx": 66,
+      "name": "Prezes Instytutu Pamięci Narodowej",
+      "group": "Organy centralne",
+      "incoming": 28,
+      "judgments": 18,
+      "upheld": 5,
+      "sourcePage": 199,
+      "id": "central-66"
+    },
+    {
+      "idx": 67,
+      "name": "Prezes Kasy Rolniczego Ubezpieczenia Społecznego",
+      "group": "Organy centralne",
+      "incoming": 46,
+      "judgments": 27,
+      "upheld": 13,
+      "sourcePage": 199,
+      "id": "central-67"
+    },
+    {
+      "idx": 68,
+      "name": "Prezes Narodowego Funduszu Zdrowia",
+      "group": "Organy centralne",
+      "incoming": 522,
+      "judgments": 461,
+      "upheld": 99,
+      "sourcePage": 199,
+      "id": "central-68"
+    },
+    {
+      "idx": 69,
+      "name": "Prezes Państwowej Agencji Atomistyki",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-69"
+    },
+    {
+      "idx": 70,
+      "name": "Prezes Polskiej Agencji Rozwoju Przedsiębiorczości",
+      "group": "Organy centralne",
+      "incoming": 111,
+      "judgments": 107,
+      "upheld": 15,
+      "sourcePage": 199,
+      "id": "central-70"
+    },
+    {
+      "idx": 71,
+      "name": "Prezes Rady Ministrów",
+      "group": "Organy centralne",
+      "incoming": 125,
+      "judgments": 65,
+      "upheld": 9,
+      "sourcePage": 199,
+      "id": "central-71"
+    },
+    {
+      "idx": 72,
+      "name": "Prezes Urzędu Komunikacji Elektronicznej",
+      "group": "Organy centralne",
+      "incoming": 45,
+      "judgments": 41,
+      "upheld": 3,
+      "sourcePage": 199,
+      "id": "central-72"
+    },
+    {
+      "idx": 73,
+      "name": "Prezes Urzędu Lotnictwa Cywilnego",
+      "group": "Organy centralne",
+      "incoming": 124,
+      "judgments": 282,
+      "upheld": 20,
+      "sourcePage": 199,
+      "id": "central-73"
+    },
+    {
+      "idx": 74,
+      "name": "Prezes Urzędu Ochrony Konkurencji i Konsumentów",
+      "group": "Organy centralne",
+      "incoming": 80,
+      "judgments": 70,
+      "upheld": 10,
+      "sourcePage": 199,
+      "id": "central-74"
+    },
+    {
+      "idx": 75,
+      "name": "Prezes Urzędu Regulacji Energetyki",
+      "group": "Organy centralne",
+      "incoming": 2,
+      "judgments": 2,
+      "upheld": 2,
+      "sourcePage": 199,
+      "id": "central-75"
+    },
+    {
+      "idx": 76,
+      "name": "Prezes Urzędu Transportu Kolejowego",
+      "group": "Organy centralne",
+      "incoming": 17,
+      "judgments": 10,
+      "upheld": 3,
+      "sourcePage": 199,
+      "id": "central-76"
+    },
+    {
+      "idx": 77,
+      "name": "Prezes Urzędu Zamówień Publicznych",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-77"
+    },
+    {
+      "idx": 78,
+      "name": "Prezes Agencji Mienia Wojskowego",
+      "group": "Organy centralne",
+      "incoming": 20,
+      "judgments": 27,
+      "upheld": 1,
+      "sourcePage": 199,
+      "id": "central-78"
+    },
+    {
+      "idx": 79,
+      "name": "Prezes Wyższego Urzędu Górniczego",
+      "group": "Organy centralne",
+      "incoming": 88,
+      "judgments": 68,
+      "upheld": 27,
+      "sourcePage": 199,
+      "id": "central-79"
+    },
+    {
+      "idx": 80,
+      "name": "Prezes Zakładu Ubezpieczeń Społecznych",
+      "group": "Organy centralne",
+      "incoming": 1345,
+      "judgments": 1088,
+      "upheld": 461,
+      "sourcePage": 199,
+      "id": "central-80"
+    },
+    {
+      "idx": 81,
+      "name": "Prezydent Rzeczypospolitej Polskiej",
+      "group": "Organy centralne",
+      "incoming": 1,
+      "judgments": 1,
+      "upheld": 1,
+      "sourcePage": 199,
+      "id": "central-81"
+    },
+    {
+      "idx": 82,
+      "name": "Rada do Spraw Uchodźców",
+      "group": "Organy centralne",
+      "incoming": 361,
+      "judgments": 230,
+      "upheld": 31,
+      "sourcePage": 199,
+      "id": "central-82"
+    },
+    {
+      "idx": 83,
+      "name": "Szef Agencji Bezpieczeństwa Wewnętrznego",
+      "group": "Organy centralne",
+      "incoming": 13,
+      "judgments": 18,
+      "upheld": 7,
+      "sourcePage": 199,
+      "id": "central-83"
+    },
+    {
+      "idx": 84,
+      "name": "Szef Agencji Wywiadu",
+      "group": "Organy centralne",
+      "incoming": 5,
+      "judgments": 8,
+      "upheld": 1,
+      "sourcePage": 199,
+      "id": "central-84"
+    },
+    {
+      "idx": 85,
+      "name": "Szef Krajowej Administracji Skarbowej",
+      "group": "Organy centralne",
+      "incoming": 295,
+      "judgments": 251,
+      "upheld": 103,
+      "sourcePage": 199,
+      "id": "central-85"
+    },
+    {
+      "idx": 86,
+      "name": "Szef Służby Cywilnej",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-86"
+    },
+    {
+      "idx": 87,
+      "name": "Szef Urzędu do Spraw Cudzoziemców",
+      "group": "Organy centralne",
+      "incoming": 782,
+      "judgments": 525,
+      "upheld": 131,
+      "sourcePage": 199,
+      "id": "central-87"
+    },
+    {
+      "idx": 88,
+      "name": "Szef Urzędu do Spraw Kombatantów i Osób Represjonowanych",
+      "group": "Organy centralne",
+      "incoming": 64,
+      "judgments": 58,
+      "upheld": 14,
+      "sourcePage": 199,
+      "id": "central-88"
+    },
+    {
+      "idx": 89,
+      "name": "Urząd Patentowy RP",
+      "group": "Organy centralne",
+      "incoming": 132,
+      "judgments": 119,
+      "upheld": 27,
+      "sourcePage": 199,
+      "id": "central-89"
+    },
+    {
+      "idx": 90,
+      "name": "Zarząd Polskiego Centrum Badań i Certyfikacji",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-90"
+    },
+    {
+      "idx": 91,
+      "name": "Zarząd Polskiej Agencji Informacji i Inwestycji Zagranicznych",
+      "group": "Organy centralne",
+      "incoming": 0,
+      "judgments": 0,
+      "upheld": 0,
+      "sourcePage": 199,
+      "id": "central-91"
+    },
+    {
+      "idx": 92,
+      "name": "Inne Urzędy i Instytucje Centralne",
+      "group": "Organy centralne",
+      "incoming": 1404,
+      "judgments": 837,
+      "upheld": 213,
+      "sourcePage": 199,
+      "id": "central-92"
+    },
+    {
+      "idx": 2,
+      "name": "Dyrektor IAS – WSA Białystok",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 365,
+      "judgments": 238,
+      "upheld": 23,
+      "sourcePage": 200,
+      "id": "ias-2"
+    },
+    {
+      "idx": 3,
+      "name": "Dyrektor IAS – WSA Bydgoszcz",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 340,
+      "judgments": 280,
+      "upheld": 76,
+      "sourcePage": 200,
+      "id": "ias-3"
+    },
+    {
+      "idx": 4,
+      "name": "Dyrektor IAS – WSA Gdańsk",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 629,
+      "judgments": 615,
+      "upheld": 144,
+      "sourcePage": 200,
+      "id": "ias-4"
+    },
+    {
+      "idx": 5,
+      "name": "Dyrektor IAS – WSA Gliwice",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 815,
+      "judgments": 583,
+      "upheld": 127,
+      "sourcePage": 200,
+      "id": "ias-5"
+    },
+    {
+      "idx": 6,
+      "name": "Dyrektor IAS – WSA Gorzów Wielkopolski",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 294,
+      "judgments": 188,
+      "upheld": 60,
+      "sourcePage": 200,
+      "id": "ias-6"
+    },
+    {
+      "idx": 7,
+      "name": "Dyrektor IAS – WSA Kielce",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 137,
+      "judgments": 115,
+      "upheld": 28,
+      "sourcePage": 200,
+      "id": "ias-7"
+    },
+    {
+      "idx": 8,
+      "name": "Dyrektor IAS – WSA Kraków",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 576,
+      "judgments": 783,
+      "upheld": 88,
+      "sourcePage": 200,
+      "id": "ias-8"
+    },
+    {
+      "idx": 9,
+      "name": "Dyrektor IAS – WSA Lublin",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 504,
+      "judgments": 467,
+      "upheld": 64,
+      "sourcePage": 200,
+      "id": "ias-9"
+    },
+    {
+      "idx": 10,
+      "name": "Dyrektor IAS – WSA Łódź",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 697,
+      "judgments": 491,
+      "upheld": 122,
+      "sourcePage": 200,
+      "id": "ias-10"
+    },
+    {
+      "idx": 11,
+      "name": "Dyrektor IAS – WSA Olsztyn",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 306,
+      "judgments": 243,
+      "upheld": 29,
+      "sourcePage": 200,
+      "id": "ias-11"
+    },
+    {
+      "idx": 12,
+      "name": "Dyrektor IAS – WSA Opole",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 216,
+      "judgments": 126,
+      "upheld": 18,
+      "sourcePage": 200,
+      "id": "ias-12"
+    },
+    {
+      "idx": 13,
+      "name": "Dyrektor IAS – WSA Poznań",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 642,
+      "judgments": 499,
+      "upheld": 160,
+      "sourcePage": 200,
+      "id": "ias-13"
+    },
+    {
+      "idx": 14,
+      "name": "Dyrektor IAS – WSA Rzeszów",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 337,
+      "judgments": 176,
+      "upheld": 21,
+      "sourcePage": 200,
+      "id": "ias-14"
+    },
+    {
+      "idx": 15,
+      "name": "Dyrektor IAS – WSA Szczecin",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 544,
+      "judgments": 317,
+      "upheld": 64,
+      "sourcePage": 200,
+      "id": "ias-15"
+    },
+    {
+      "idx": 16,
+      "name": "Dyrektor IAS – WSA Warszawa",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 2016,
+      "judgments": 1650,
+      "upheld": 671,
+      "sourcePage": 200,
+      "id": "ias-16"
+    },
+    {
+      "idx": 17,
+      "name": "Dyrektor IAS – WSA Wrocław",
+      "group": "Izby Administracji Skarbowej",
+      "incoming": 523,
+      "judgments": 400,
+      "upheld": 124,
+      "sourcePage": 200,
+      "id": "ias-17"
+    },
+    {
+      "idx": 2,
+      "name": "SKO Biała Podlaska",
+      "group": "SKO",
+      "incoming": 46,
+      "judgments": 60,
+      "upheld": 15,
+      "sourcePage": 201,
+      "id": "sko-2"
+    },
+    {
+      "idx": 3,
+      "name": "SKO Białystok",
+      "group": "SKO",
+      "incoming": 1377,
+      "judgments": 862,
+      "upheld": 38,
+      "sourcePage": 201,
+      "id": "sko-3"
+    },
+    {
+      "idx": 4,
+      "name": "SKO Bielsko-Biała",
+      "group": "SKO",
+      "incoming": 276,
+      "judgments": 226,
+      "upheld": 87,
+      "sourcePage": 201,
+      "id": "sko-4"
+    },
+    {
+      "idx": 5,
+      "name": "SKO Bydgoszcz",
+      "group": "SKO",
+      "incoming": 226,
+      "judgments": 232,
+      "upheld": 99,
+      "sourcePage": 201,
+      "id": "sko-5"
+    },
+    {
+      "idx": 6,
+      "name": "SKO Chełm",
+      "group": "SKO",
+      "incoming": 99,
+      "judgments": 75,
+      "upheld": 29,
+      "sourcePage": 201,
+      "id": "sko-6"
+    },
+    {
+      "idx": 7,
+      "name": "SKO Ciechanów",
+      "group": "SKO",
+      "incoming": 103,
+      "judgments": 43,
+      "upheld": 9,
+      "sourcePage": 201,
+      "id": "sko-7"
+    },
+    {
+      "idx": 8,
+      "name": "SKO Częstochowa",
+      "group": "SKO",
+      "incoming": 285,
+      "judgments": 264,
+      "upheld": 100,
+      "sourcePage": 201,
+      "id": "sko-8"
+    },
+    {
+      "idx": 9,
+      "name": "SKO Elbląg",
+      "group": "SKO",
+      "incoming": 139,
+      "judgments": 96,
+      "upheld": 24,
+      "sourcePage": 201,
+      "id": "sko-9"
+    },
+    {
+      "idx": 10,
+      "name": "SKO Gdańsk",
+      "group": "SKO",
+      "incoming": 694,
+      "judgments": 612,
+      "upheld": 228,
+      "sourcePage": 201,
+      "id": "sko-10"
+    },
+    {
+      "idx": 11,
+      "name": "SKO Gorzów Wielkopolski",
+      "group": "SKO",
+      "incoming": 134,
+      "judgments": 95,
+      "upheld": 18,
+      "sourcePage": 201,
+      "id": "sko-11"
+    },
+    {
+      "idx": 12,
+      "name": "SKO Jelenia Góra",
+      "group": "SKO",
+      "incoming": 179,
+      "judgments": 152,
+      "upheld": 50,
+      "sourcePage": 201,
+      "id": "sko-12"
+    },
+    {
+      "idx": 13,
+      "name": "SKO Kalisz",
+      "group": "SKO",
+      "incoming": 241,
+      "judgments": 194,
+      "upheld": 81,
+      "sourcePage": 201,
+      "id": "sko-13"
+    },
+    {
+      "idx": 14,
+      "name": "SKO Katowice",
+      "group": "SKO",
+      "incoming": 1089,
+      "judgments": 954,
+      "upheld": 303,
+      "sourcePage": 201,
+      "id": "sko-14"
+    },
+    {
+      "idx": 15,
+      "name": "SKO Kielce",
+      "group": "SKO",
+      "incoming": 402,
+      "judgments": 262,
+      "upheld": 66,
+      "sourcePage": 201,
+      "id": "sko-15"
+    },
+    {
+      "idx": 16,
+      "name": "SKO Konin",
+      "group": "SKO",
+      "incoming": 122,
+      "judgments": 96,
+      "upheld": 22,
+      "sourcePage": 201,
+      "id": "sko-16"
+    },
+    {
+      "idx": 17,
+      "name": "SKO Koszalin",
+      "group": "SKO",
+      "incoming": 293,
+      "judgments": 282,
+      "upheld": 142,
+      "sourcePage": 201,
+      "id": "sko-17"
+    },
+    {
+      "idx": 18,
+      "name": "SKO Kraków",
+      "group": "SKO",
+      "incoming": 1060,
+      "judgments": 772,
+      "upheld": 292,
+      "sourcePage": 201,
+      "id": "sko-18"
+    },
+    {
+      "idx": 19,
+      "name": "SKO Krosno",
+      "group": "SKO",
+      "incoming": 159,
+      "judgments": 92,
+      "upheld": 23,
+      "sourcePage": 201,
+      "id": "sko-19"
+    },
+    {
+      "idx": 20,
+      "name": "SKO Legnica",
+      "group": "SKO",
+      "incoming": 109,
+      "judgments": 91,
+      "upheld": 31,
+      "sourcePage": 201,
+      "id": "sko-20"
+    },
+    {
+      "idx": 21,
+      "name": "SKO Leszno",
+      "group": "SKO",
+      "incoming": 83,
+      "judgments": 64,
+      "upheld": 24,
+      "sourcePage": 201,
+      "id": "sko-21"
+    },
+    {
+      "idx": 22,
+      "name": "SKO Lublin",
+      "group": "SKO",
+      "incoming": 461,
+      "judgments": 353,
+      "upheld": 108,
+      "sourcePage": 201,
+      "id": "sko-22"
+    },
+    {
+      "idx": 23,
+      "name": "SKO Łomża",
+      "group": "SKO",
+      "incoming": 99,
+      "judgments": 81,
+      "upheld": 20,
+      "sourcePage": 201,
+      "id": "sko-23"
+    },
+    {
+      "idx": 24,
+      "name": "SKO Łódź",
+      "group": "SKO",
+      "incoming": 506,
+      "judgments": 431,
+      "upheld": 148,
+      "sourcePage": 201,
+      "id": "sko-24"
+    },
+    {
+      "idx": 25,
+      "name": "SKO Nowy Sącz",
+      "group": "SKO",
+      "incoming": 174,
+      "judgments": 159,
+      "upheld": 56,
+      "sourcePage": 201,
+      "id": "sko-25"
+    },
+    {
+      "idx": 26,
+      "name": "SKO Olsztyn",
+      "group": "SKO",
+      "incoming": 326,
+      "judgments": 261,
+      "upheld": 90,
+      "sourcePage": 201,
+      "id": "sko-26"
+    },
+    {
+      "idx": 27,
+      "name": "SKO Opole",
+      "group": "SKO",
+      "incoming": 231,
+      "judgments": 204,
+      "upheld": 79,
+      "sourcePage": 201,
+      "id": "sko-27"
+    },
+    {
+      "idx": 28,
+      "name": "SKO Ostrołęka",
+      "group": "SKO",
+      "incoming": 105,
+      "judgments": 85,
+      "upheld": 43,
+      "sourcePage": 201,
+      "id": "sko-28"
+    },
+    {
+      "idx": 29,
+      "name": "SKO Piła",
+      "group": "SKO",
+      "incoming": 123,
+      "judgments": 92,
+      "upheld": 35,
+      "sourcePage": 201,
+      "id": "sko-29"
+    },
+    {
+      "idx": 30,
+      "name": "SKO Piotrków Trybunalski",
+      "group": "SKO",
+      "incoming": 178,
+      "judgments": 130,
+      "upheld": 33,
+      "sourcePage": 201,
+      "id": "sko-30"
+    },
+    {
+      "idx": 31,
+      "name": "SKO Płock",
+      "group": "SKO",
+      "incoming": 84,
+      "judgments": 65,
+      "upheld": 13,
+      "sourcePage": 201,
+      "id": "sko-31"
+    },
+    {
+      "idx": 32,
+      "name": "SKO Poznań",
+      "group": "SKO",
+      "incoming": 821,
+      "judgments": 512,
+      "upheld": 204,
+      "sourcePage": 201,
+      "id": "sko-32"
+    },
+    {
+      "idx": 33,
+      "name": "SKO Przemyśl",
+      "group": "SKO",
+      "incoming": 99,
+      "judgments": 76,
+      "upheld": 29,
+      "sourcePage": 201,
+      "id": "sko-33"
+    },
+    {
+      "idx": 34,
+      "name": "SKO Radom",
+      "group": "SKO",
+      "incoming": 216,
+      "judgments": 189,
+      "upheld": 44,
+      "sourcePage": 201,
+      "id": "sko-34"
+    },
+    {
+      "idx": 35,
+      "name": "SKO Rzeszów",
+      "group": "SKO",
+      "incoming": 350,
+      "judgments": 289,
+      "upheld": 144,
+      "sourcePage": 201,
+      "id": "sko-35"
+    },
+    {
+      "idx": 36,
+      "name": "SKO Siedlce",
+      "group": "SKO",
+      "incoming": 142,
+      "judgments": 130,
+      "upheld": 25,
+      "sourcePage": 201,
+      "id": "sko-36"
+    },
+    {
+      "idx": 37,
+      "name": "SKO Sieradz",
+      "group": "SKO",
+      "incoming": 154,
+      "judgments": 101,
+      "upheld": 33,
+      "sourcePage": 201,
+      "id": "sko-37"
+    },
+    {
+      "idx": 38,
+      "name": "SKO Skierniewice",
+      "group": "SKO",
+      "incoming": 48,
+      "judgments": 51,
+      "upheld": 18,
+      "sourcePage": 201,
+      "id": "sko-38"
+    },
+    {
+      "idx": 39,
+      "name": "SKO Słupsk",
+      "group": "SKO",
+      "incoming": 245,
+      "judgments": 196,
+      "upheld": 66,
+      "sourcePage": 201,
+      "id": "sko-39"
+    },
+    {
+      "idx": 40,
+      "name": "SKO Suwalki",
+      "group": "SKO",
+      "incoming": 48,
+      "judgments": 38,
+      "upheld": 2,
+      "sourcePage": 201,
+      "id": "sko-40"
+    },
+    {
+      "idx": 41,
+      "name": "SKO Szczecin",
+      "group": "SKO",
+      "incoming": 307,
+      "judgments": 244,
+      "upheld": 84,
+      "sourcePage": 201,
+      "id": "sko-41"
+    },
+    {
+      "idx": 42,
+      "name": "SKO Tarnobrzeg",
+      "group": "SKO",
+      "incoming": 170,
+      "judgments": 143,
+      "upheld": 30,
+      "sourcePage": 201,
+      "id": "sko-42"
+    },
+    {
+      "idx": 43,
+      "name": "SKO Tarnów",
+      "group": "SKO",
+      "incoming": 182,
+      "judgments": 132,
+      "upheld": 37,
+      "sourcePage": 201,
+      "id": "sko-43"
+    },
+    {
+      "idx": 44,
+      "name": "SKO Toruń",
+      "group": "SKO",
+      "incoming": 155,
+      "judgments": 107,
+      "upheld": 44,
+      "sourcePage": 201,
+      "id": "sko-44"
+    },
+    {
+      "idx": 45,
+      "name": "SKO Wałbrzych",
+      "group": "SKO",
+      "incoming": 356,
+      "judgments": 257,
+      "upheld": 103,
+      "sourcePage": 201,
+      "id": "sko-45"
+    },
+    {
+      "idx": 46,
+      "name": "SKO Warszawa",
+      "group": "SKO",
+      "incoming": 2046,
+      "judgments": 1650,
+      "upheld": 566,
+      "sourcePage": 201,
+      "id": "sko-46"
+    },
+    {
+      "idx": 47,
+      "name": "SKO Włocławek",
+      "group": "SKO",
+      "incoming": 56,
+      "judgments": 68,
+      "upheld": 26,
+      "sourcePage": 201,
+      "id": "sko-47"
+    },
+    {
+      "idx": 48,
+      "name": "SKO Wrocław",
+      "group": "SKO",
+      "incoming": 389,
+      "judgments": 341,
+      "upheld": 70,
+      "sourcePage": 201,
+      "id": "sko-48"
+    },
+    {
+      "idx": 49,
+      "name": "SKO Zamość",
+      "group": "SKO",
+      "incoming": 123,
+      "judgments": 95,
+      "upheld": 30,
+      "sourcePage": 201,
+      "id": "sko-49"
+    },
+    {
+      "idx": 50,
+      "name": "SKO Zielona Góra",
+      "group": "SKO",
+      "incoming": 205,
+      "judgments": 156,
+      "upheld": 59,
+      "sourcePage": 201,
+      "id": "sko-50"
+    }
+  ]
+}

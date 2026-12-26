@@ -1,0 +1,13 @@
+{
+  "id": "id",
+  "signature": "signature",
+  "court": "court",
+  "judgmentDate": "judgmentDate",
+  "filingDate": "filingDate",
+  "organ": "organ",
+  "result": "result",
+  "source": "source",
+  "symbols": "symbols",
+  "kind": "kind",
+  "finality": "finality"
+}
