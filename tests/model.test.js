@@ -9,3 +9,10 @@ test("sample search with accents and joined filters",()=>{assert.equal(cases.rec
 test("NSA appeal outcomes stay separate",()=>{let x=cases.records.find(c=>c.id==="35E8DB945D");assert.equal(level(x),"NSA");assert.match(resultGroup(x),/^NSA:/);assert.match(resultGroup(cases.records.find(c=>c.id==="C1F3EC2495")),/częściowy/)});
 test("import rejects duplicate, dates, source injection and retains unknowns",()=>{let r=cases.records[0];assert.throws(()=>normalizeDataset({records:[r,r]}));assert.throws(()=>normalizeDataset({records:[{...r,source:"javascript:alert(1)"}]}));assert.throws(()=>normalizeDataset({records:[{...r,judgmentDate:"2026-02-31"}]}));assert.equal(normalizeDataset({records:[{...r,finality:"??",filingDate:null}]}).records[0].finality,"nieustalona")});
 test("CSV escaping and formula protection",()=>{assert.match(csv([['=SUM(A1)','a"b']],["x","y"]),/"'=SUM\(A1\)";"a""b"/)});
+
+test("month filter uses judgment year and month, combines with year",()=>{
+ const r=[{judgmentDate:"2025-11-02"},{judgmentDate:"2026-11-07"},{judgmentDate:"2026-12-01"}];
+ assert.equal(filterCases(r,{month:"2026-11"}).length,1);
+ assert.equal(filterCases(r,{month:"2026-11",year:"2025"}).length,0);
+ assert.equal(filterCases(r,{year:"2026"}).length,2);
+});

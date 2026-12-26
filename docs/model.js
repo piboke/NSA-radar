@@ -24,7 +24,7 @@ export function resultGroup(c){
 }
 export const caseText=c=>[c.signature,c.kind,c.court,c.organ,c.organDetail,c.topic,c.topicRaw,c.symbols,c.result,c.procedure,c.summary,...(c.legal??[])].filter(Boolean).join(" ");
 export function filterCases(records,f={}){
- return records.filter(c=>(!f.query||contains(caseText(c),f.query))&&(!f.topic||c.topic===f.topic)&&(!f.level||level(c)===f.level)&&(!f.court||c.court===f.court)&&(!f.year||c.judgmentDate.slice(0,4)===String(f.year))&&(!f.organ||c.organ===f.organ)&&(!f.result||resultGroup(c)===f.result)&&(!f.finality||c.finality===f.finality)&&(!f.procedure||c.procedure===f.procedure));
+ return records.filter(c=>(!f.query||contains(caseText(c),f.query))&&(!f.topic||c.topic===f.topic)&&(!f.level||level(c)===f.level)&&(!f.court||c.court===f.court)&&(!f.year||c.judgmentDate.slice(0,4)===String(f.year))&&(!f.month||c.judgmentDate.slice(0,7)===String(f.month))&&(!f.organ||c.organ===f.organ)&&(!f.result||resultGroup(c)===f.result)&&(!f.finality||c.finality===f.finality)&&(!f.procedure||c.procedure===f.procedure));
 }
 export function sortCases(records,by="date"){return [...records].sort((a,b)=>by==="duration"?(days(b)??-1)-(days(a)??-1)||b.judgmentDate.localeCompare(a.judgmentDate):by==="oldest"?a.judgmentDate.localeCompare(b.judgmentDate):b.judgmentDate.localeCompare(a.judgmentDate));}
 export function filterOrgans(records,f={}){
