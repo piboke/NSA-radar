@@ -1,0 +1,59 @@
+name: CBOSA archive schema probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cbosa-probe.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect bounded archive prefix
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import io, json, tarfile, urllib.request
+          url = 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
+          cap = 4 * 1024 * 1024
+          request = urllib.request.Request(url, headers={'Range': f'bytes=0-{cap-1}'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print('HTTP:', response.status)
+              for key in ('Content-Length', 'Content-Range', 'Accept-Ranges', 'Content-Type'):
+                  print(key + ':', response.headers.get(key, '(not supplied)'))
+              prefix = response.read(cap)
+          print('Prefix bytes:', len(prefix))
+          def shape(obj):
+              if isinstance(obj, dict):
+                  return {str(k)[:100]: type(v).__name__ for k,v in obj.items()}
+              return type(obj).__name__
+          try:
+              with tarfile.open(fileobj=io.BytesIO(prefix), mode='r|gz') as archive:
+                  for index, member in enumerate(archive):
+                      print('Entry:', index, 'file:', member.isfile(), 'size:', member.size, 'extension:', __import__('pathlib').PurePosixPath(member.name).suffix)
+                      if not member.isfile() or not member.name.lower().endswith(('.json','.jsonl','.ndjson')):
+                          if index >= 10: break
+                          continue
+                      with archive.extractfile(member) as f:
+                          raw=f.read(min(member.size, 1024*1024))
+                      try:
+                          txt=raw.decode('utf-8-sig').lstrip()
+                          if txt.startswith('['):
+                              record, _ = json.JSONDecoder().raw_decode(txt[1:].lstrip())
+                              print('JSON array record shape:', json.dumps(shape(record), ensure_ascii=False))
+                          else:
+                              record, _ = json.JSONDecoder().raw_decode(txt)
+                              print('JSON first object shape:', json.dumps(shape(record), ensure_ascii=False))
+                              if isinstance(record,dict):
+                                  for key, value in record.items():
+                                      if isinstance(value,list) and value:
+                                          print('Array field:', key, 'first record shape:', json.dumps(shape(value[0]),ensure_ascii=False))
+                          break
+                      except (UnicodeError, ValueError):
+                          print('First JSON object exceeds the bounded preview or needs a streaming parser.')
+                          break
+          except (tarfile.TarError, EOFError) as error:
+              print('Partial archive stopped:', type(error).__name__)
+          PY
