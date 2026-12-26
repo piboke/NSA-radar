@@ -1,0 +1,64 @@
+name: CBOSA stream import
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Stream full archive (9.14 GB); false probes a 32 MiB prefix
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cbosa-import.yml']
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      IMPORT_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.full) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-cbosa]'))) && 'full' || 'prefix' }}
+      CBOSA_URL: https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run importer tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Inspect public server certificate chain (no data download)
+        shell: bash
+        run: |
+          timeout 20 openssl s_client -connect baza-orzeczenia.nsa.gov.pl:443 -servername baza-orzeczenia.nsa.gov.pl -showcerts </dev/null >"$RUNNER_TEMP/cbosa-chain.txt" 2>&1 || true
+          grep -E 'Verify return code|verify error|^depth=' "$RUNNER_TEMP/cbosa-chain.txt" || true
+          awk '/-----BEGIN CERTIFICATE-----/{n++; if(n==1) p=1} p{print} /-----END CERTIFICATE-----/{if(p) exit}' "$RUNNER_TEMP/cbosa-chain.txt" >"$RUNNER_TEMP/cbosa-leaf.pem"
+          grep -c -- '-----BEGIN CERTIFICATE-----' "$RUNNER_TEMP/cbosa-chain.txt" || true
+          if test -s "$RUNNER_TEMP/cbosa-leaf.pem"; then openssl x509 -in "$RUNNER_TEMP/cbosa-leaf.pem" -noout -subject -issuer -ext authorityInfoAccess; fi
+      - name: Complete missing intermediate and verify host using existing trust anchors
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Published issuer certificate and SHA-256 from Certum's official certificate repository.
+          curl --fail --silent --show-error --max-time 20 --max-filesize 32768 'https://repository.certum.pl/certumovtlsg2r39ca.cer' -o "$RUNNER_TEMP/cbosa-intermediate.der"
+          echo "f54ce21ea0f79548f1201a619049ca15f065e49a69f26fb9cf1282c7eecf9c4c  $RUNNER_TEMP/cbosa-intermediate.der" | sha256sum --check
+          openssl x509 -inform DER -in "$RUNNER_TEMP/cbosa-intermediate.der" -out "$RUNNER_TEMP/cbosa-intermediate.pem"
+          openssl verify -CAfile /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/cbosa-intermediate.pem"
+          openssl verify -purpose sslserver -verify_hostname baza-orzeczenia.nsa.gov.pl -CAfile /etc/ssl/certs/ca-certificates.crt -untrusted "$RUNNER_TEMP/cbosa-intermediate.pem" "$RUNNER_TEMP/cbosa-leaf.pem"
+          # Local job-scoped bundle only; intermediate was verified against pre-existing roots.
+          cat /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/cbosa-intermediate.pem" >"$RUNNER_TEMP/cbosa-chain-ca.pem"
+          curl --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --head --connect-timeout 10 --max-time 25 --show-error --silent --fail 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
+      - name: Stream and aggregate public metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Mode: $IMPORT_MODE"
+          df -h "$RUNNER_TEMP"
+          if [[ "$IMPORT_MODE" == full ]]; then
+            curl --fail --silent --show-error --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --connect-timeout 15 --max-time 18000 "$CBOSA_URL" | python3 -u scripts/import_cbosa_archive.py - --db "$RUNNER_TEMP/cbosa.sqlite" --output "$RUNNER_TEMP/aggregate.json"
+          else
+            curl --fail --silent --show-error --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --connect-timeout 15 --max-time 180 --range 0-33554431 --max-filesize 33554432 "$CBOSA_URL" -o "$RUNNER_TEMP/prefix.tgz"
+            python3 -u scripts/import_cbosa_archive.py "$RUNNER_TEMP/prefix.tgz" --partial --db "$RUNNER_TEMP/cbosa.sqlite" --output "$RUNNER_TEMP/aggregate.json"
+          fi
+          du -h "$RUNNER_TEMP/cbosa.sqlite" "$RUNNER_TEMP/aggregate.json"
+      - name: Save small aggregate (no raw archive or database)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbosa-aggregate
+          path: ${{ runner.temp }}/aggregate.json
+          retention-days: 1
