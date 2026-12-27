@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wyszukiwarka CBOSA | Radar Administracji</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=03"><link rel="stylesheet" href="index-search.css?v=1"><script type="module" src="index-search.js?v=1"></script></head>
+<title>Wyszukiwarka CBOSA | Radar Administracji</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=03"><link rel="stylesheet" href="index-search.css?v=1"><script type="module" src="index-search.js?v=2"></script></head>
 <body>
 <header class="top"><div class="top-inner"><a class="brand" href="https://ctrlaltpolska.pl/" aria-label="Ctrl+Alt+Polska – blog"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>CTRL<span class="red">+</span>ALT<span class="red">+</span>POLSKA<small>PROJEKT DANYCH PUBLICZNYCH</small></span></a><span class="version">NSA RADAR 0.3</span></div></header>
 <div class="frame"><div class="masthead"><div><p class="eyebrow">JAWNOŚĆ · PRAWO · ADMINISTRACJA</p><h1>Radar <span class="red">Administracji</span></h1><p class="subtitle">Wyszukiwarka orzeczeń CBOSA</p></div></div>
@@ -10,7 +10,7 @@
 <div class="callout">Indeks zawiera metadane orzeczeń, nie pełne uzasadnienia. Sygnatura może mieć kilka orzeczeń. Rodzaj organu to oznaczenie źródłowe, a nie nazwa konkretnego urzędu. Brak danych nie jest zastępowany domysłami; prawomocności nie wyliczamy z innych pól.</div>
 <form id="search-form" class="card filter-panel">
  <div class="filters main-filters"><label>Tryb wyszukiwania<select id="mode"><option value="metadata">Według metadanych i daty</option><option value="signature">Pełna sygnatura – wszystkie lata</option></select></label><label id="year-label">Rok wydania<select id="year"></select></label><label id="month-label">Miesiąc<select id="month"><option value="">Wszystkie miesiące roku</option></select></label><label>Sąd wydający orzeczenie<select id="court"><option value="">Wszystkie sądy</option></select></label></div>
- <div class="filters search-filters"><label id="query-label">Szukane słowa (metadane)<input id="query" type="search" placeholder="np. informacja publiczna"></label><label>Rodzaj orzeczenia / wynik<input id="result" type="search" placeholder="np. uchylono"></label><label>Rodzaj organu<input id="organ" type="search" placeholder="np. Wojewoda"></label><label>Data od / do<div class="date-pair"><input type="date" id="from" aria-label="Data orzeczenia od"><input type="date" id="to" aria-label="Data orzeczenia do"></div></label></div>
+ <div class="filters search-filters"><label id="query-label">Szukane słowa (metadane)<input id="query" type="search" placeholder="np. informacji publicznej"></label><label>Rodzaj orzeczenia / wynik<input id="result" type="search" placeholder="np. uchylono"></label><label>Rodzaj organu<input id="organ" type="search" placeholder="np. Wojewoda"></label><label>Data od / do<div class="date-pair"><input type="date" id="from" aria-label="Data orzeczenia od"><input type="date" id="to" aria-label="Data orzeczenia do"></div></label></div>
  <div class="filter-actions"><button class="primary" type="submit" id="search" disabled>Szukaj</button><button type="button" class="secondary" id="stop" hidden>Przerwij</button><button type="button" class="secondary" id="reset">Wyczyść</button><span id="status" role="status">Oczekiwanie na dane.</span></div>
 </form>
 <div id="summary" class="kpis three" hidden></div>
