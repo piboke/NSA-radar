@@ -39,36 +39,19 @@ jobs:
           # Local job-scoped bundle only; intermediate was verified against pre-existing roots.
           cat /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/cbosa-intermediate.pem" >"$RUNNER_TEMP/cbosa-chain-ca.pem"
           curl --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --head --connect-timeout 10 --max-time 25 --show-error --silent --fail 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
-      - name: Resume verified full archive download and build metadata index
+      - name: Download and verify full archive, then build metadata index
         shell: bash
         run: |
           set -euo pipefail
           df -h "$RUNNER_TEMP"
-          # Store the archive temporarily so a broken connection resumes instead of restarting.
-          # The immutable 23 December snapshot was previously verified at this size and ETag.
+          # Range requests beyond 2 GiB returned HTTP 500 in a bounded probe.
+          # Use a single ordinary full GET; reject an incomplete or different snapshot.
           archive="$RUNNER_TEMP/cbosa-full.tgz"
           expected=9139929521
           etag='"6b2c0bdd-220c841b1"'
-          touch "$archive"
-          for attempt in $(seq 1 8); do
-            size=$(stat -c %s "$archive")
-            if test "$size" -eq "$expected"; then break; fi
-            test "$size" -lt "$expected"
-            echo "Download attempt $attempt, already have $size / $expected bytes"
-            set +e
-            curl --fail --silent --show-error --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --header "If-Match: $etag" --continue-at - --output "$archive" --connect-timeout 20 --speed-limit 32768 --speed-time 90 --max-time 16000 "$CBOSA_URL"
-            rc=$?
-            set -e
-            size=$(stat -c %s "$archive")
-            echo "curl status $rc, have $size / $expected bytes"
-            if test "$size" -eq "$expected" && test "$rc" -eq 0; then break; fi
-            # Only resume transient connection errors. Never retry a changed snapshot or a failed range request.
-            case "$rc" in 18|28|52|55|56) ;; *) exit 1 ;; esac
-            test "$size" -lt "$expected"
-            sleep 30
-          done
+          curl --fail --silent --show-error --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --header "If-Match: $etag" --output "$archive" --connect-timeout 20 --speed-limit 32768 --speed-time 90 --max-time 10800 "$CBOSA_URL"
           test "$(stat -c %s "$archive")" -eq "$expected"
-          sha256sum "$archive"
+          echo "b2a1fe6ebb1e86471490b9b3f846956d27bb71e8f1f01bd310d35db16b03b5e9  $archive" | sha256sum --check
           python3 -u scripts/import_cbosa_archive.py "$archive" --db "$RUNNER_TEMP/cbosa-index.sqlite" --output "$RUNNER_TEMP/cbosa-index-aggregate.json"
           rm -- "$archive"
           python3 -u scripts/build_cbosa_index.py --db "$RUNNER_TEMP/cbosa-index.sqlite" --aggregate "$RUNNER_TEMP/cbosa-index-aggregate.json" --reference docs/data/archive.json --output docs/data/full-index
@@ -82,6 +65,19 @@ jobs:
           name: cbosa-index-manifest
           path: docs/data/full-index/manifest.json
           retention-days: 7
+      - name: Preserve generated index before Git staging
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbosa-index-recovery
+          path: |
+            docs/data/full-index/
+            docs/index.html
+            docs/index-search.html
+            docs/index-search.css
+            docs/index-search.js
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
       - name: Stage validated index without changing production branch
         shell: bash
         run: |
@@ -110,17 +106,3 @@ jobs:
           git commit -m "Validated full CBOSA metadata index"
           git push origin "HEAD:refs/heads/cbosa-index-${GITHUB_RUN_ID}"
           git rev-parse HEAD
-      - name: Preserve generated index if Git staging or push fails
-        if: failure() && hashFiles('docs/data/full-index/manifest.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: cbosa-index-recovery
-          path: |
-            docs/data/full-index/
-            docs/index.html
-            docs/index-search.html
-            docs/index-search.css
-            docs/index-search.js
-          retention-days: 1
-          compression-level: 0
-          if-no-files-found: error
