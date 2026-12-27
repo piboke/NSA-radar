@@ -1,0 +1,63 @@
+name: CBOSA bounded range viability
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cbosa-range-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: contains(github.event.head_commit.message, '[range-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CBOSA_URL: https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz
+    steps:
+      - name: Inspect public server certificate chain (no data download)
+        shell: bash
+        run: |
+          timeout 20 openssl s_client -connect baza-orzeczenia.nsa.gov.pl:443 -servername baza-orzeczenia.nsa.gov.pl -showcerts </dev/null >"$RUNNER_TEMP/cbosa-chain.txt" 2>&1 || true
+          grep -E 'Verify return code|verify error|^depth=' "$RUNNER_TEMP/cbosa-chain.txt" || true
+          awk '/-----BEGIN CERTIFICATE-----/{n++; if(n==1) p=1} p{print} /-----END CERTIFICATE-----/{if(p) exit}' "$RUNNER_TEMP/cbosa-chain.txt" >"$RUNNER_TEMP/cbosa-leaf.pem"
+          grep -c -- '-----BEGIN CERTIFICATE-----' "$RUNNER_TEMP/cbosa-chain.txt" || true
+          if test -s "$RUNNER_TEMP/cbosa-leaf.pem"; then openssl x509 -in "$RUNNER_TEMP/cbosa-leaf.pem" -noout -subject -issuer -ext authorityInfoAccess; fi
+      - name: Complete missing intermediate and verify host using existing trust anchors
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Published issuer certificate and SHA-256 from Certum's official certificate repository.
+          curl --fail --silent --show-error --max-time 20 --max-filesize 32768 'https://repository.certum.pl/certumovtlsg2r39ca.cer' -o "$RUNNER_TEMP/cbosa-intermediate.der"
+          echo "f54ce21ea0f79548f1201a619049ca15f065e49a69f26fb9cf1282c7eecf9c4c  $RUNNER_TEMP/cbosa-intermediate.der" | sha256sum --check
+          openssl x509 -inform DER -in "$RUNNER_TEMP/cbosa-intermediate.der" -out "$RUNNER_TEMP/cbosa-intermediate.pem"
+          openssl verify -CAfile /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/cbosa-intermediate.pem"
+          openssl verify -purpose sslserver -verify_hostname baza-orzeczenia.nsa.gov.pl -CAfile /etc/ssl/certs/ca-certificates.crt -untrusted "$RUNNER_TEMP/cbosa-intermediate.pem" "$RUNNER_TEMP/cbosa-leaf.pem"
+          # Local job-scoped bundle only; intermediate was verified against pre-existing roots.
+          cat /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/cbosa-intermediate.pem" >"$RUNNER_TEMP/cbosa-chain-ca.pem"
+          curl --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --head --connect-timeout 10 --max-time 25 --show-error --silent --fail 'https://baza-orzeczenia.nsa.gov.pl/2026-12-23_pe%C5%82na_baza.tgz'
+      - name: Test exact 4 KiB range responses at low and high offsets
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=9139929521
+          etag='"6b2c0bdd-220c841b1"'
+          for start in 0 2194390781 9139925425; do
+            end=$((start + 4095))
+            set +e
+            curl --fail --silent --show-error --cacert "$RUNNER_TEMP/cbosa-chain-ca.pem" --header "If-Match: $etag" --range "$start-$end" --max-filesize 65536 --connect-timeout 10 --max-time 25 -D "$RUNNER_TEMP/headers-$start" -o "$RUNNER_TEMP/range-$start" "$CBOSA_URL"
+            rc=$?
+            set -e
+            echo "start=$start end=$end curl_rc=$rc"
+            grep -Ei '^(HTTP/|Content-Range:|Content-Length:|ETag:)' "$RUNNER_TEMP/headers-$start" | tr -d '\r' || true
+            python3 - "$start" "$end" "$rc" "$expected" "$etag" "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib
+          start,end,rc,total,etag,folder=sys.argv[1:]
+          base=pathlib.Path(folder)
+          h=(base/f"headers-{start}").read_text().splitlines()
+          vals={k.lower():v.strip() for line in h if ":" in line for k,v in [line.split(":",1)]}
+          status=[line for line in h if line.startswith("HTTP/")]
+          body=base/f"range-{start}"
+          size=body.stat().st_size if body.exists() else 0
+          ok=(rc=="0" and bool(status) and status[-1].split()[1]=="206" and vals.get("content-range")==f"bytes {start}-{end}/{total}" and vals.get("etag")==etag and size==4096)
+          print(f"validated_range={ok} body_bytes={size}")
+          PY
+          done
