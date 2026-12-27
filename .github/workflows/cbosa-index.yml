@@ -110,3 +110,17 @@ jobs:
           git commit -m "Validated full CBOSA metadata index"
           git push origin "HEAD:refs/heads/cbosa-index-${GITHUB_RUN_ID}"
           git rev-parse HEAD
+      - name: Preserve generated index if Git staging or push fails
+        if: failure() && hashFiles('docs/data/full-index/manifest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbosa-index-recovery
+          path: |
+            docs/data/full-index/
+            docs/index.html
+            docs/index-search.html
+            docs/index-search.css
+            docs/index-search.js
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
