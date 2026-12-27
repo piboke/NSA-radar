@@ -90,6 +90,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs
+          # Large input archives remain ignored, but the validated compressed index must be included.
+          git add -f docs/data/full-index/
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          root = pathlib.Path("docs/data/full-index")
+          m = json.loads((root / "manifest.json").read_text())
+          entries = [*m["months"].values(), *m["signatures"].values()]
+          found = set(subprocess.check_output(["git", "ls-files", "-z", str(root)]).decode().split("\0")) - {""}
+          expected = {str(root / e["path"]) for e in entries} | {str(root / "manifest.json")}
+          assert found == expected, f"Index staging mismatch: missing={len(expected-found)}, extra={len(found-expected)}"
+          for entry in entries:
+              path = str(root / entry["path"])
+              data = subprocess.check_output(["git", "show", ":" + path])
+              assert len(data) == entry["bytes"] and hashlib.sha256(data).hexdigest() == entry["sha256"], path
+          print(f"Verified {len(entries)} compressed shards staged in Git.")
+          PY
           git diff --cached --shortstat
           git commit -m "Validated full CBOSA metadata index"
           git push origin "HEAD:refs/heads/cbosa-index-${GITHUB_RUN_ID}"
